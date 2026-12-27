@@ -45,3 +45,8 @@ next-env.d.ts
 
 # python
 __pycache__/
+
+# local tooling
+/AGENTS.md
+/CLAUDE.md
+/.claude/
