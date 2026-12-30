@@ -11,6 +11,7 @@ import { ProjectMedia } from "@/components/project-media";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { getNextProject, getProjectBySlug, getShowcaseMedia, projects } from "@/data/projectsData";
+import { siteConfig } from "@/data/siteConfig";
 
 /** Every project page is known at build time, so all of them ship as static HTML. */
 export function generateStaticParams() {
@@ -27,7 +28,13 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Alon Shorer`,
     description: project.tagline,
-    openGraph: { title: project.title, description: project.tagline },
+    openGraph: {
+      title: project.title,
+      description: project.tagline,
+      // Setting `openGraph` here replaces the root's whole object, image and
+      // all, so the shared card from `app/opengraph-image.png` is named again.
+      images: { url: "/opengraph-image.png", width: 1200, height: 630, alt: siteConfig.name },
+    },
   };
 }
 
