@@ -56,7 +56,9 @@ export function ProjectMedia({
           fill
           priority={priority}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 620px"
-          className={cn("object-contain", !naturalRatio && "p-4")}
+          // On a small card the whole screenshot is too small to read, so it is
+          // cropped to its top; the project page shows it in full.
+          className={naturalRatio ? "object-contain" : "object-cover object-top"}
         />
       ) : (
         <IconTile project={project} media={media} priority={priority} />

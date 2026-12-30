@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </Link>
 
       <header className="mt-10">
-        <div className="flex flex-wrap items-center gap-2 text-xs tracking-widest text-muted-foreground uppercase">
+        <div className="flex flex-wrap items-center gap-2 text-xs tracking-widest text-brand uppercase">
           <span>{project.context === "academic" ? "Academic" : "Personal"}</span>
           <span aria-hidden>·</span>
           <span>{project.year}</span>
@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <li key={highlight} className="flex gap-3.5 text-base leading-relaxed">
               <span
                 aria-hidden
-                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-foreground/40"
+                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand/70"
               />
               <span className="text-pretty text-foreground/85">{highlight}</span>
             </li>

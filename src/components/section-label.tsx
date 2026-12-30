@@ -6,7 +6,7 @@
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
+      <span className="text-xs font-medium tracking-widest text-brand uppercase">
         {children}
       </span>
       <span aria-hidden className="h-px flex-1 bg-border" />

@@ -11,12 +11,12 @@ export function Hero() {
           focal point without turning the hero into a graphic. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-40 h-[28rem] bg-[radial-gradient(60%_60%_at_50%_50%,var(--color-foreground)_0%,transparent_70%)] opacity-[0.06]"
+        className="pointer-events-none absolute inset-x-0 -top-40 h-[28rem] bg-[radial-gradient(60%_60%_at_50%_50%,var(--color-brand)_0%,transparent_70%)] opacity-[0.14]"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-6 py-24 sm:py-32 lg:py-36">
+      <div className="relative mx-auto w-full max-w-6xl px-6 py-20 sm:py-28">
         <div className="max-w-3xl">
-          <p className="text-sm font-medium tracking-widest text-muted-foreground uppercase">
+          <p className="text-sm font-medium tracking-widest text-brand uppercase">
             {siteConfig.role}
           </p>
 

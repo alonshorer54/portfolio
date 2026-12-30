@@ -35,7 +35,7 @@ export function ProjectCard({
     <Link
       href={`/projects/${project.slug}`}
       className={cn(
-        "group/project flex h-full flex-col gap-4 rounded-xl bg-card p-4 text-card-foreground ring-1 ring-foreground/10 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-foreground/5 hover:ring-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        "group/project flex h-full flex-col gap-4 rounded-xl bg-card p-4 text-card-foreground ring-1 ring-foreground/10 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/5 hover:ring-brand/40 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
         featured && "gap-6 sm:col-span-2 sm:flex-row sm:items-center sm:p-6",
       )}
     >
@@ -83,7 +83,7 @@ export function ProjectCard({
           {hiddenCount > 0 && <Badge variant="ghost">+{hiddenCount}</Badge>}
         </div>
 
-        <p className="flex items-center gap-1.5 pt-1 text-sm font-medium">
+        <p className="flex items-center gap-1.5 pt-1 text-sm font-medium transition-colors group-hover/project:text-brand">
           View project
           <ArrowRight className="size-4 transition-transform group-hover/project:translate-x-0.5" />
         </p>
