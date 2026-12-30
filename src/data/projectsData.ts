@@ -225,6 +225,14 @@ export const otherProjects: Project[] = projects
   .filter((project) => !project.isFeatured)
   .sort((a, b) => b.year - a.year);
 
+/** The project after this one, in the order the home page shows them, wrapping round. */
+export function getNextProject(slug: string): Project | undefined {
+  const ordered = featuredProject ? [featuredProject, ...otherProjects] : otherProjects;
+  const index = ordered.findIndex((project) => project.slug === slug);
+  if (index === -1 || ordered.length < 2) return undefined;
+  return ordered[(index + 1) % ordered.length];
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }

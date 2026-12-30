@@ -19,7 +19,7 @@ export function ProjectsGrid({
   rest: Project[];
 }) {
   return (
-    <section id="projects" className="scroll-mt-16">
+    <section id="projects">
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-28">
         <SectionLabel>Projects</SectionLabel>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
 
 import { GithubIcon } from "@/components/icons";
 import { externalLinkProps, LinkButton } from "@/components/link-button";
@@ -10,7 +10,7 @@ import { MediaGallery } from "@/components/media-gallery";
 import { ProjectMedia } from "@/components/project-media";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { getProjectBySlug, getShowcaseMedia, projects } from "@/data/projectsData";
+import { getNextProject, getProjectBySlug, getShowcaseMedia, projects } from "@/data/projectsData";
 
 /** Every project page is known at build time, so all of them ship as static HTML. */
 export function generateStaticParams() {
@@ -36,6 +36,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const next = getNextProject(slug);
   const lead = getShowcaseMedia(project);
   const leadIsImage = Boolean(lead && lead.kind !== "icon" && lead.kind !== "video");
   // The lead doubles as a cover, so the gallery only has a job when there is
@@ -154,6 +155,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </div>
       </section>
 
+      {/* Without this the page simply stops, and the only way on is back up. */}
+      {next && (
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group/next mt-16 flex items-center justify-between gap-6 rounded-xl bg-card p-6 ring-1 ring-foreground/10 transition-all hover:ring-brand/40 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+        >
+          <span>
+            <span className="block text-sm text-muted-foreground">Next project</span>
+            <span className="font-heading mt-1 block text-xl font-medium">{next.title}</span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 transition-all group-hover/next:translate-x-0.5 group-hover/next:text-brand" />
+        </Link>
+      )}
     </article>
   );
 }
