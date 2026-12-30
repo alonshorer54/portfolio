@@ -64,7 +64,7 @@ export const projects: Project[] = [
     highlights: [
       "The draw is a heuristic search — a greedy start, then hill-climbing over every pair swap, restarted 60 times in under a second. Near-equal results are pooled and the one that breaks up recent pairings wins, so \"draw again\" really draws again.",
       "It balances rating, friendships, learned chemistry and player preferences in an order the organiser sets, with level spread and positions as fixed rules.",
-      "Positions are scored against a formation per team (a keeper plus 3-2-1 for seven): a min-cut matching inside the search loop, and the Hungarian algorithm to place players on the pitch.",
+      "Each team is matched to a formation (a keeper plus 3-2-1 for seven), so as many players as possible play in their own position.",
       "Ratings correct themselves from results: a win/loss gauge moves a rating by at most 0.1 every third round.",
       "Pairs that win together more often than expected are learned from the history and spread across the teams.",
       "Google sign-in, with helpers invited by Gmail; what a helper may change is enforced in Postgres by row-level security and a trigger, not by the UI.",
@@ -134,8 +134,8 @@ export const projects: Project[] = [
     description:
       "A supervised learning project that classifies footballers into four position groups — attack, midfield, defence and goalkeeper — from their in-game attribute ratings, using multinomial logistic regression trained on the EA Sports FC 26 dataset. Built for the Introduction to Artificial Intelligence course at Afeka Tel Aviv Academic College of Engineering.",
     highlights: [
-      "89.0% accuracy on a held-out test set, with goalkeepers separated almost perfectly and the residual error concentrated on the genuinely ambiguous attack/midfield boundary.",
-      "A stratified 80/20 split preserves class proportions, because the four groups are heavily imbalanced.",
+      "89.0% accuracy on a held-out test set. Every goalkeeper is classified correctly, and nearly all the errors are between midfield and its neighbours, attack and defence.",
+      "A stratified 80/20 split preserves class proportions, because the four groups are uneven in size.",
       "Scaling is fitted inside a scikit-learn Pipeline on the training fold only, which prevents test-set information leaking into training.",
       "Macro-averaged precision and recall are reported alongside accuracy, since raw accuracy alone would flatter the model on the majority classes.",
       "Split into four scripts run in order — exploration, training, evaluation, single-player prediction — with a fixed random_state making the whole run reproducible end to end.",
@@ -188,12 +188,12 @@ export const projects: Project[] = [
       "A console application that models the organisational and academic structure of a college — lecturers, departments and committees — while enforcing real domain rules such as degree-based eligibility for committee chairmanship. Built as the capstone assignment for the Object-Oriented Design course at Afeka Tel Aviv Academic College of Engineering, and developed in three iterations, each refactoring the previous design.",
     highlights: [
       "Facade (CollegeFacade) collapses multi-step flows the UI used to orchestrate itself into one entry point per use case.",
-      "Factory Method (LecturerFactory) removes the switch statement that coupled the UI to the whole Lecturer hierarchy, so a new degree type touches only the factory.",
+      "Factory Method (LecturerFactory) keeps the creation of every lecturer type in one place, so the UI no longer builds the objects itself.",
       "Singleton (DataManager) makes persistence a single point of control, instead of several instances reading and writing the same file.",
       "An abstract Lecturer base specialised by RegularLecturer, Doctor and Professor, with the Publishable interface decoupling the right to publish from the class hierarchy.",
-      "Refactored from List to HashSet with matching equals/hashCode on every entity, making duplicate entries structurally impossible.",
+      "Refactored from List to HashSet with matching equals/hashCode on every entity, so duplicate entries are rejected.",
       "Swappable Comparator implementations let the caller choose the sort criterion at runtime rather than hard-coding it into the model.",
-      "State is serialised to disk and saved from a shutdown hook, so data survives an unexpected exit.",
+      "State is saved to disk automatically when the program closes, using serialization and a shutdown hook, and loaded again on the next run.",
     ],
     stack: ["Java 17", "OOP design patterns", "Java Serialization", "Collections API"],
     context: "academic",
